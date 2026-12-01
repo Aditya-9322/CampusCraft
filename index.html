@@ -1,451 +1,115 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101a35">
-<title>CampusCraft | Student Portal</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
- --navy:#101a35;
- --blue:#294e91;
- --orange:#ff9d42;
- --bg:#f5f7fc;
- --text:#192540;
-}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input{font:inherit}
-button{cursor:pointer}
-header{
- background:var(--navy);color:white;padding:17px 6%;
- display:flex;justify-content:space-between;align-items:center;
-}
-.logo{font-size:24px;font-weight:900}
-.logo span{color:var(--orange)}
-.nav-actions{display:flex;gap:10px}
-.nav-btn{
- border:1px solid #ffffff55;background:transparent;color:white;
- padding:10px 15px;border-radius:7px;
-}
-.nav-btn.orange{background:var(--orange);color:var(--navy);border:0;font-weight:bold}
-.hero{
- background:linear-gradient(125deg,#101a35,#294e91);
- color:white;padding:75px 7%;min-height:410px;
- display:flex;align-items:center;
-}
-.hero-content{max-width:650px}
-.tag{color:#ffbd75;font-size:12px;font-weight:bold;letter-spacing:2px}
-.hero h1{font-size:clamp(38px,7vw,62px);line-height:1.12;margin:20px 0}
-.hero h1 span{color:var(--orange)}
-.hero p{color:#d5def0;max-width:520px;line-height:1.8}
-.hero button{
- margin-top:25px;background:var(--orange);color:var(--navy);
- border:0;padding:14px 23px;border-radius:8px;font-weight:bold;
-}
-.section{padding:55px 6%}
-.section h2{text-align:center;font-size:29px;color:var(--navy);margin-bottom:10px}
-.subtitle{text-align:center;color:#788399;margin-bottom:30px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{
- background:white;padding:24px;border-radius:13px;
- border:1px solid #e9edf5;
-}
-.card .emoji{font-size:30px}
-.card h3{font-size:17px;margin:12px 0 6px}
-.card p{font-size:13px;color:#718097;line-height:1.6}
-footer{
- background:#0b142b;color:#aebbd1;text-align:center;
- padding:25px;font-size:13px;
-}
-footer span{color:var(--orange)}
-/* AUTH */
-.overlay{
- display:none;position:fixed;inset:0;background:#081127c9;
- z-index:200;align-items:center;justify-content:center;padding:15px;
-}
-.overlay.show{display:flex}
-.modal{
- width:100%;max-width:430px;background:white;border-radius:17px;
- padding:27px;position:relative;max-height:92vh;overflow:auto;
-}
-.close{
- position:absolute;right:17px;top:13px;border:0;
- background:#edf0f6;width:32px;height:32px;border-radius:50%;
- font-size:20px;
-}
-.modal h2{color:var(--navy);font-size:25px;margin-bottom:5px}
-.modal .sub{color:#788399;font-size:13px;margin-bottom:20px}
-.field{margin-bottom:13px}
-.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
-.field input{
- width:100%;padding:13px;border:1px solid #dce2ed;
- border-radius:8px;outline:none;
-}
-.field input:focus{border-color:var(--blue)}
-.submit{
- width:100%;padding:14px;background:var(--navy);
- color:white;border:0;border-radius:8px;font-weight:bold;
- margin-top:7px;
-}
-.switch{text-align:center;font-size:13px;margin-top:18px;color:#718097}
-.link{color:#315ba8;font-weight:bold;cursor:pointer}
-.message{font-size:13px;margin-top:13px;line-height:1.5}
-.success{color:#16834a}
-.error{color:#d33c3c}
-.hidden{display:none!important}
-/* DASHBOARD */
-.dashboard{display:none;min-height:75vh;padding:35px 6%}
-.dashboard.show{display:block}
-.welcome{
- background:linear-gradient(120deg,#101a35,#294e91);
- color:white;padding:28px;border-radius:15px;margin-bottom:25px;
-}
-.welcome h1{font-size:27px}
-.welcome p{color:#d1dbee;font-size:13px;margin-top:6px}
-.profile{
- background:white;border:1px solid #e9edf5;
- padding:22px;border-radius:13px;margin-bottom:20px;
-}
-.profile p{margin:9px 0;font-size:14px;color:#617087}
-.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.dash-card{
- background:white;border:1px solid #e9edf5;
- padding:22px;border-radius:12px;
-}
-.logout{
- background:#fff0ed;color:#c0392b;border:0;
- padding:11px 18px;border-radius:7px;font-weight:bold;
- margin-top:15px;
-}
-@media(max-width:650px){
- .hero{padding:60px 6%}
- .grid,.dash-grid{grid-template-columns:repeat(2,1fr);gap:11px}
- .card,.dash-card{padding:16px}
- .section{padding:42px 5%}
-}
-@media(max-width:380px){
- .grid,.dash-grid{grid-template-columns:1fr}
- .logo{font-size:20px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="CampusCraft — Learn Better. Create More. Grow Together.">
+  <title>CampusCraft | Student Platform</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-
-<header>
- <div class="logo">Campus<span>Craft.</span></div>
- <div class="nav-actions" id="navActions">
-  <button class="nav-btn" onclick="openAuth('login')">Login</button>
-  <button class="nav-btn orange" onclick="openAuth('register')">Join Now</button>
- </div>
+<header class="topbar">
+  <a class="brand" href="#"><span>Campus</span>Craft<span class="dot">.</span></a>
+  <nav id="nav">
+    <a href="#services" data-i18n="services">Services</a>
+    <a href="#study" data-i18n="studyZone">Study Zone</a>
+    <a href="#about" data-i18n="about">About</a>
+  </nav>
+  <div class="top-actions">
+    <select id="language" aria-label="Language">
+      <option value="en">English</option><option value="mr">मराठी</option><option value="hi">हिन्दी</option>
+    </select>
+    <button id="loginBtn" class="btn btn-outline" data-i18n="login">Login</button>
+    <button id="joinBtn" class="btn btn-primary" data-i18n="join">Join Now</button>
+    <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
+  </div>
 </header>
 
-<main id="homePage">
- <section class="hero">
-  <div class="hero-content">
-   <div class="tag">YOUR STUDENT SUCCESS PARTNER</div>
-   <h1>Learn Better.<br>Create More.<br><span>Grow Together.</span></h1>
-   <p>
-    Your all-in-one student platform for study materials,
-    academic projects, professional resumes and career growth.
-   </p>
-   <button onclick="openAuth('register')">Create Student Account →</button>
-  </div>
- </section>
+<main id="publicView">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="eyebrow">YOUR STUDENT SUCCESS PARTNER</span>
+      <h1 data-i18n="heroTitle">Learn Better.<br>Create More.<br><em>Grow Together.</em></h1>
+      <p data-i18n="heroText">One platform for study materials, academic services and career growth.</p>
+      <div class="hero-actions">
+        <button id="heroJoin" class="btn btn-primary btn-large" data-i18n="createAccount">Create Student Account</button>
+        <a href="#services" class="btn btn-glass btn-large" data-i18n="explore">Explore Services</a>
+      </div>
+      <small data-i18n="heroFoot">Built for students. Designed for success.</small>
+    </div>
+    <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-card"><span>🎓</span><b>CampusCraft</b><small>Learn · Create · Grow</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  </section>
 
- <section class="section">
-  <h2>Everything Students Need</h2>
-  <p class="subtitle">Your learning and career growth starts here.</p>
-  <div class="grid">
-   <div class="card"><div class="emoji">📚</div><h3>Study Materials</h3><p>Subject-wise notes and PDF resources.</p></div>
-   <div class="card"><div class="emoji">📝</div><h3>IMP Questions</h3><p>Exam preparation and important questions.</p></div>
-   <div class="card"><div class="emoji">📄</div><h3>Resume Services</h3><p>Professional resume creation support.</p></div>
-   <div class="card"><div class="emoji">💻</div><h3>Projects & PPT</h3><p>Academic project and presentation assistance.</p></div>
-   <div class="card"><div class="emoji">🤖</div><h3>AI Study Assistant</h3><p>Smart study and learning assistance.</p></div>
-   <div class="card"><div class="emoji">🎓</div><h3>Membership</h3><p>Student resources and membership benefits.</p></div>
-  </div>
- </section>
+  <section class="stats">
+    <div><b>One Platform</b><span data-i18n="stat1">Multiple student services</span></div>
+    <div><b>Student First</b><span data-i18n="stat2">Designed around your needs</span></div>
+    <div><b>Learn & Grow</b><span data-i18n="stat3">Build your future</span></div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-head"><span class="eyebrow dark" data-i18n="ourServices">OUR SERVICES</span><h2 data-i18n="everything">Everything Students Need</h2><p data-i18n="servicesText">Academic resources and practical support in one place.</p></div>
+    <div class="service-grid">
+      <article class="service-card"><div class="service-icon">📚</div><h3 data-i18n="studyMaterials">Study Materials</h3><p data-i18n="studyDesc">Notes, PDFs and learning resources.</p></article>
+      <article class="service-card"><div class="service-icon">📝</div><h3 data-i18n="impQuestions">IMP Questions</h3><p data-i18n="impDesc">Exam preparation and question banks.</p></article>
+      <article class="service-card"><div class="service-icon">📄</div><h3 data-i18n="resume">Resume Services</h3><p data-i18n="resumeDesc">Professional resume support.</p></article>
+      <article class="service-card"><div class="service-icon">💻</div><h3 data-i18n="projects">Projects & PPT</h3><p data-i18n="projectsDesc">Project guidance and presentations.</p></article>
+      <article class="service-card"><div class="service-icon">🤖</div><h3 data-i18n="aiAssistant">AI Study Assistant</h3><p data-i18n="aiDesc">A future-ready study companion.</p></article>
+      <article class="service-card"><div class="service-icon">🎓</div><h3 data-i18n="membership">Membership</h3><p data-i18n="membershipDesc">Free and premium student resources.</p></article>
+    </div>
+  </section>
+
+  <section class="section study-band" id="study">
+    <div><span class="eyebrow">STUDY ZONE</span><h2 data-i18n="studyHeading">Make every study session count.</h2><p data-i18n="studyBandText">Explore notes, previous papers, practical material and exam preparation resources.</p></div>
+    <div class="course-pills"><span>B.Com</span><span>BBA</span><span>BCA</span><span>More courses</span></div>
+  </section>
+
+  <section class="section about-section" id="about">
+    <div class="section-head"><span class="eyebrow dark">WHY CAMPUSCRAFT?</span><h2 data-i18n="whyTitle">Your college life. Your growth. One platform.</h2><p data-i18n="whyText">CampusCraft brings learning resources, academic services and career support together.</p></div>
+    <div class="steps"><div><b>01</b><h3 data-i18n="discover">Discover</h3><p data-i18n="discoverDesc">Find resources and services.</p></div><div><b>02</b><h3 data-i18n="learnCreate">Learn & Create</h3><p data-i18n="learnDesc">Build skills and complete your work.</p></div><div><b>03</b><h3 data-i18n="grow">Grow</h3><p data-i18n="growDesc">Prepare for your next opportunity.</p></div></div>
+  </section>
+  <section class="cta"><h2 data-i18n="ctaTitle">Ready to level up?</h2><p data-i18n="ctaText">Create your student account and start exploring.</p><button id="ctaJoin" class="btn btn-primary btn-large" data-i18n="joinCampus">Join CampusCraft</button></section>
 </main>
 
-<!-- STUDENT DASHBOARD -->
-<section class="dashboard" id="dashboard">
- <div class="welcome">
-  <div class="tag">STUDENT DASHBOARD</div>
-  <h1>Welcome, <span id="welcomeName">Student</span>! 👋</h1>
-  <p>Your CampusCraft learning journey starts here.</p>
- </div>
-
- <div class="profile">
-  <h3>My Student Profile</h3>
-  <p><b>Name:</b> <span id="profileName"></span></p>
-  <p><b>Email:</b> <span id="profileEmail"></span></p>
-  <p><b>College:</b> <span id="profileCollege">Not added</span></p>
-  <p><b>Course:</b> <span id="profileCourse">Not added</span></p>
-  <button class="logout" onclick="logout()">Logout</button>
- </div>
-
- <h2 style="margin-bottom:17px">My CampusCraft</h2>
- <div class="dash-grid">
-  <div class="dash-card">📚<h3>Study Zone</h3><p>Coming Soon</p></div>
-  <div class="dash-card">📝<h3>IMP Questions</h3><p>Coming Soon</p></div>
-  <div class="dash-card">📄<h3>Resume Services</h3><p>Coming Soon</p></div>
-  <div class="dash-card">💻<h3>Projects & PPT</h3><p>Coming Soon</p></div>
-  <div class="dash-card">🤖<h3>AI Assistant</h3><p>Coming Soon</p></div>
-  <div class="dash-card">🎓<h3>Membership</h3><p>Coming Soon</p></div>
- </div>
-</section>
-
-<footer>
- © 2026 <span>CampusCraft</span>. All Rights Reserved.
- <br>Learn Better. Create More. Grow Together.
-</footer>
-
-<!-- LOGIN / REGISTER MODAL -->
-<div class="overlay" id="authOverlay">
- <div class="modal">
-  <button class="close" onclick="closeAuth()">×</button>
-
-  <div id="registerForm" class="hidden">
-   <h2>Create Account</h2>
-   <p class="sub">Join the CampusCraft student community.</p>
-
-   <form id="signup">
-    <div class="field">
-     <label>Full Name</label>
-     <input id="regName" type="text" placeholder="Enter your full name" required maxlength="80">
-    </div>
-    <div class="field">
-     <label>Email Address</label>
-     <input id="regEmail" type="email" placeholder="Enter your email" required>
-    </div>
-    <div class="field">
-     <label>College Name</label>
-     <input id="regCollege" type="text" placeholder="Enter college name" required maxlength="120">
-    </div>
-    <div class="field">
-     <label>Course</label>
-     <input id="regCourse" type="text" placeholder="e.g. B.Com, BBA" required maxlength="80">
-    </div>
-    <div class="field">
-     <label>Password (Minimum 6 characters)</label>
-     <input id="regPassword" type="password" placeholder="Create password" required minlength="6">
-    </div>
-    <button class="submit" type="submit">Create My Account</button>
-   </form>
-
-   <div class="switch">Already registered?
-    <span class="link" onclick="openAuth('login')">Login</span>
-   </div>
+<main id="appView" class="hidden">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-brand">CampusCraft<span>.</span></div>
+      <button class="side-link active" data-page="dashboard">⌂ <span data-i18n="dashboard">Dashboard</span></button>
+      <button class="side-link" data-page="resources">▤ <span data-i18n="studyResources">Study Resources</span></button>
+      <button class="side-link" data-page="servicesPage">✦ <span data-i18n="studentServices">Student Services</span></button>
+      <button class="side-link" data-page="payments">₹ <span data-i18n="payments">Payments</span></button>
+      <button class="side-link" data-page="profile">◉ <span data-i18n="myProfile">My Profile</span></button>
+      <div id="adminNav" class="hidden"><div class="side-label" data-i18n="management">MANAGEMENT</div>
+        <button class="side-link" data-page="admin">⚙ <span data-i18n="adminPanel">Admin Panel</span></button>
+      </div>
+      <button id="logoutBtn" class="side-link logout">↪ <span data-i18n="logout">Logout</span></button>
+    </aside>
+    <section class="app-main">
+      <div class="app-top"><div><small data-i18n="studentPortal">STUDENT PORTAL</small><h1 id="pageTitle">Dashboard</h1></div><div class="user-chip"><span id="avatar">S</span><b id="userNameTop">Student</b></div></div>
+      <div id="pageContent"></div>
+    </section>
   </div>
+</main>
 
-  <div id="loginForm" class="hidden">
-   <h2>Welcome Back!</h2>
-   <p class="sub">Login to your CampusCraft account.</p>
-
-   <form id="signin">
-    <div class="field">
-     <label>Email Address</label>
-     <input id="loginEmail" type="email" placeholder="Enter email" required>
-    </div>
-    <div class="field">
-     <label>Password</label>
-     <input id="loginPassword" type="password" placeholder="Enter password" required>
-    </div>
-    <button class="submit" type="submit">Login to CampusCraft</button>
-   </form>
-
-   <p class="switch">
-    <span class="link" onclick="forgotPassword()">Forgot Password?</span>
-   </p>
-   <div class="switch">New student?
-    <span class="link" onclick="openAuth('register')">Create Account</span>
-   </div>
-  </div>
-
-  <div id="authMessage" class="message"></div>
- </div>
+<div class="modal-backdrop hidden" id="authModal">
+  <section class="modal">
+    <button class="modal-close" id="closeModal">×</button>
+    <div class="modal-brand">CampusCraft<span>.</span></div>
+    <div id="authTabs"><button class="tab active" data-auth="login" data-i18n="login">Login</button><button class="tab" data-auth="register" data-i18n="register">Register</button></div>
+    <form id="authForm">
+      <div id="nameField" class="field hidden"><label data-i18n="fullName">Full name</label><input id="fullName" maxlength="80"></div>
+      <div class="field"><label data-i18n="email">Email</label><input id="email" type="email" required autocomplete="email"></div>
+      <div id="collegeField" class="field hidden"><label data-i18n="college">College</label><input id="college" maxlength="120"></div>
+      <div id="courseField" class="field hidden"><label data-i18n="course">Course</label><input id="course" maxlength="80" placeholder="B.Com / BBA"></div>
+      <div class="field"><label data-i18n="password">Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password"></div>
+      <button class="btn btn-primary full" id="authSubmit" data-i18n="login">Login</button>
+    </form>
+    <button id="forgotBtn" class="text-button" data-i18n="forgot">Forgot password?</button>
+    <p id="authMessage" class="notice"></p>
+  </section>
 </div>
 
-<script type="module">
-import { initializeApp }
- from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, signOut,
- onAuthStateChanged, sendPasswordResetEmail,
- updateProfile
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore, doc, setDoc, getDoc, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// CAMPUSCRAFT FIREBASE CONFIGURATION
-const firebaseConfig = {
- apiKey: "AIzaSyDwYjL2NxStz8WFziQf1aQxCa7xj-C4Ox4",
- authDomain: "campuscraft-a7858.firebaseapp.com",
- projectId: "campuscraft-a7858",
- storageBucket: "campuscraft-a7858.firebasestorage.app",
- messagingSenderId: "388454762648",
- appId: "1:388454762648:web:fd2ad752c92dd1683d28ed"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-
-window.openAuth = function(type){
- $("authOverlay").classList.add("show");
- $("registerForm").classList.toggle("hidden",type!=="register");
- $("loginForm").classList.toggle("hidden",type!=="login");
- $("authMessage").textContent="";
- $("authMessage").className="message";
-};
-
-window.closeAuth = function(){
- $("authOverlay").classList.remove("show");
-};
-
-function showMessage(message,type="error"){
- $("authMessage").textContent=message;
- $("authMessage").className="message "+type;
-}
-
-function friendlyError(error){
- const errors={
-  "auth/email-already-in-use":"This email is already registered. Please login.",
-  "auth/invalid-email":"Please enter a valid email address.",
-  "auth/weak-password":"Password must contain at least 6 characters.",
-  "auth/invalid-credential":"Incorrect email or password.",
-  "auth/user-not-found":"Account not found. Please register first.",
-  "auth/network-request-failed":"Network error. Check your internet connection.",
-  "permission-denied":"Database permission denied. Check Firestore Rules."
- };
- return errors[error.code] || error.message || "Something went wrong.";
-}
-
-// STUDENT REGISTRATION
-$("signup").addEventListener("submit",async e=>{
- e.preventDefault();
- const btn=e.submitter;
- btn.disabled=true;
- btn.textContent="Creating account...";
-
- try{
-  const name=$("regName").value.trim();
-  const email=$("regEmail").value.trim();
-  const college=$("regCollege").value.trim();
-  const course=$("regCourse").value.trim();
-  const password=$("regPassword").value;
-
-  const result=await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-
-  await updateProfile(result.user,{displayName:name});
-
-  await setDoc(doc(db,"users",result.user.uid),{
-   uid:result.user.uid,
-   name:name,
-   email:email,
-   college:college,
-   course:course,
-   createdAt:serverTimestamp()
-  });
-
-  showMessage("Account created successfully! Welcome to CampusCraft.","success");
- }catch(error){
-  showMessage(friendlyError(error));
- }finally{
-  btn.disabled=false;
-  btn.textContent="Create My Account";
- }
-});
-
-// STUDENT LOGIN
-$("signin").addEventListener("submit",async e=>{
- e.preventDefault();
- const btn=e.submitter;
- btn.disabled=true;
- btn.textContent="Logging in...";
-
- try{
-  await signInWithEmailAndPassword(
-   auth,
-   $("loginEmail").value.trim(),
-   $("loginPassword").value
-  );
- }catch(error){
-  showMessage(friendlyError(error));
- }finally{
-  btn.disabled=false;
-  btn.textContent="Login to CampusCraft";
- }
-});
-
-// FORGOT PASSWORD
-window.forgotPassword=async function(){
- const email=$("loginEmail").value.trim();
- if(!email){
-  showMessage("Please enter your email address first.");
-  return;
- }
- try{
-  await sendPasswordResetEmail(auth,email);
-  showMessage("Password reset link sent. Check your email.","success");
- }catch(error){
-  showMessage(friendlyError(error));
- }
-};
-
-// AUTHENTICATION STATE
-onAuthStateChanged(auth,async user=>{
- if(user){
-  try{
-   const snapshot=await getDoc(doc(db,"users",user.uid));
-   if(!snapshot.exists()){
-    showMessage("Student profile not found. Contact support.");
-    return;
-   }
-
-   const data=snapshot.data();
-   $("welcomeName").textContent=data.name || "Student";
-   $("profileName").textContent=data.name || "Student";
-   $("profileEmail").textContent=user.email || "";
-   $("profileCollege").textContent=data.college || "Not added";
-   $("profileCourse").textContent=data.course || "Not added";
-
-   $("homePage").classList.add("hidden");
-   $("dashboard").classList.add("show");
-   $("navActions").innerHTML=
-    '<button class="nav-btn orange" onclick="logout()">Logout</button>';
-   closeAuth();
-  }catch(error){
-   console.error(error);
-   alert("Could not load student profile. Please check Firestore Rules and connection.");
-  }
- }else{
-  $("homePage").classList.remove("hidden");
-  $("dashboard").classList.remove("show");
-  $("navActions").innerHTML=
-   '<button class="nav-btn" onclick="openAuth(\'login\')">Login</button>'+
-   '<button class="nav-btn orange" onclick="openAuth(\'register\')">Join Now</button>';
- }
-});
-
-// LOGOUT
-window.logout=async function(){
- try{
-  await signOut(auth);
- }catch(error){
-  alert(friendlyError(error));
- }
-};
-</script>
-</body>
-</html>
+<div id="toast" class="toast"></div>
+<script type="module" src="/src/app.js"></script>
+</body></html>
