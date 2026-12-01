@@ -3,658 +3,449 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101a35">
-<meta name="description" content="CampusCraft - Your complete student learning and career growth platform.">
-<title>CampusCraft | Learn. Create. Grow.</title>
+<title>CampusCraft | Student Portal</title>
 
 <style>
+*{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --navy:#101a35;
-  --navy2:#192b50;
-  --blue:#315ba8;
-  --orange:#ff9d42;
-  --white:#ffffff;
-  --bg:#f7f8fc;
-  --text:#1a2540;
-  --muted:#69758c;
-  --border:#e9edf5;
+ --navy:#101a35;
+ --blue:#294e91;
+ --orange:#ff9d42;
+ --bg:#f5f7fc;
+ --text:#192540;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.6;
-}
-a{text-decoration:none;color:inherit}
-button{font:inherit;cursor:pointer}
-
-/* HEADER */
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input{font:inherit}
+button{cursor:pointer}
 header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(16,26,53,.97);
-  backdrop-filter:blur(12px);
-  color:white;
-  padding:15px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid #ffffff18;
+ background:var(--navy);color:white;padding:17px 6%;
+ display:flex;justify-content:space-between;align-items:center;
 }
-.brand{
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:-1px;
-}
-.brand span{color:var(--orange)}
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:27px;
-}
-.nav-links a{
-  font-size:13px;
-  color:#dce4f5;
-  transition:.2s;
-}
-.nav-links a:hover{color:var(--orange)}
+.logo{font-size:24px;font-weight:900}
+.logo span{color:var(--orange)}
+.nav-actions{display:flex;gap:10px}
 .nav-btn{
-  background:var(--orange);
-  color:var(--navy)!important;
-  padding:10px 18px;
-  border-radius:8px;
-  font-weight:bold;
+ border:1px solid #ffffff55;background:transparent;color:white;
+ padding:10px 15px;border-radius:7px;
 }
-.menu-btn{
-  display:none;
-  background:none;
-  color:white;
-  border:0;
-  font-size:25px;
-}
-
-/* HERO */
+.nav-btn.orange{background:var(--orange);color:var(--navy);border:0;font-weight:bold}
 .hero{
-  position:relative;
-  overflow:hidden;
-  padding:95px 7% 100px;
-  background:
-    radial-gradient(circle at 85% 20%,#315ba855,transparent 30%),
-    linear-gradient(125deg,#101a35,#1b315e);
-  color:white;
+ background:linear-gradient(125deg,#101a35,#294e91);
+ color:white;padding:75px 7%;min-height:410px;
+ display:flex;align-items:center;
 }
-.hero:after{
-  content:"";
-  position:absolute;
-  width:350px;height:350px;
-  border:1px solid #ffffff17;
-  border-radius:50%;
-  right:-100px;bottom:-180px;
-}
-.hero-content{
-  max-width:760px;
-  position:relative;
-  z-index:2;
-}
-.tag{
-  display:inline-block;
-  padding:7px 14px;
-  border:1px solid #ffbd7545;
-  background:#ff9d4215;
-  color:#ffbd75;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:1px;
-}
-.hero h1{
-  font-size:clamp(42px,7vw,68px);
-  line-height:1.1;
-  letter-spacing:-2px;
-  margin:25px 0 20px;
-}
+.hero-content{max-width:650px}
+.tag{color:#ffbd75;font-size:12px;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(38px,7vw,62px);line-height:1.12;margin:20px 0}
 .hero h1 span{color:var(--orange)}
-.hero p{
-  color:#d1dbee;
-  max-width:570px;
-  font-size:17px;
+.hero p{color:#d5def0;max-width:520px;line-height:1.8}
+.hero button{
+ margin-top:25px;background:var(--orange);color:var(--navy);
+ border:0;padding:14px 23px;border-radius:8px;font-weight:bold;
 }
-.hero-buttons{
-  display:flex;
-  gap:14px;
-  flex-wrap:wrap;
-  margin-top:32px;
+.section{padding:55px 6%}
+.section h2{text-align:center;font-size:29px;color:var(--navy);margin-bottom:10px}
+.subtitle{text-align:center;color:#788399;margin-bottom:30px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+ background:white;padding:24px;border-radius:13px;
+ border:1px solid #e9edf5;
 }
-.primary-btn,.secondary-btn{
-  display:inline-block;
-  padding:14px 23px;
-  border-radius:9px;
-  font-weight:bold;
-  font-size:14px;
-  transition:.2s;
-}
-.primary-btn{
-  background:var(--orange);
-  color:var(--navy);
-}
-.secondary-btn{
-  border:1px solid #ffffff50;
-  color:white;
-}
-.primary-btn:hover,.secondary-btn:hover{
-  transform:translateY(-3px);
-}
-.hero-note{
-  margin-top:24px;
-  color:#aebbd5;
-  font-size:12px;
-}
-
-/* COMMON */
-.section{
-  padding:75px 7%;
-}
-.section-heading{
-  text-align:center;
-  max-width:650px;
-  margin:0 auto 42px;
-}
-.section-heading small{
-  color:#d77a20;
-  font-weight:bold;
-  letter-spacing:2px;
-  font-size:11px;
-}
-.section-heading h2{
-  font-size:clamp(27px,4vw,38px);
-  color:var(--navy);
-  margin:8px 0;
-  line-height:1.25;
-}
-.section-heading p{
-  color:var(--muted);
-  font-size:14px;
-}
-
-/* STATS */
-.stats{
-  background:white;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  padding:25px 7%;
-  border-bottom:1px solid var(--border);
-  text-align:center;
-}
-.stat strong{
-  display:block;
-  color:var(--navy);
-  font-size:22px;
-}
-.stat span{
-  color:var(--muted);
-  font-size:12px;
-}
-
-/* SERVICES */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.service-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:27px 23px;
-  transition:.25s;
-}
-.service-card:hover{
-  transform:translateY(-6px);
-  box-shadow:0 15px 35px #101a3510;
-  border-color:#f4bd83;
-}
-.service-icon{
-  width:53px;height:53px;
-  display:grid;place-items:center;
-  border-radius:13px;
-  background:#fff2e4;
-  font-size:27px;
-}
-.service-card h3{
-  color:var(--navy);
-  font-size:17px;
-  margin:16px 0 7px;
-}
-.service-card p{
-  color:var(--muted);
-  font-size:13px;
-  min-height:43px;
-}
-.card-link{
-  display:inline-block;
-  color:#315ba8;
-  font-weight:bold;
-  font-size:12px;
-  margin-top:17px;
-}
-
-/* FEATURE SECTION */
-.feature{
-  background:#101a35;
-  color:white;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:45px;
-  align-items:center;
-}
-.feature h2{
-  font-size:36px;
-  line-height:1.25;
-  margin:12px 0;
-}
-.feature p{
-  color:#c5cee0;
-  font-size:14px;
-}
-.feature-list{
-  list-style:none;
-  margin-top:22px;
-}
-.feature-list li{
-  padding:9px 0;
-  color:#e0e7f5;
-  font-size:14px;
-}
-.feature-list li:before{
-  content:"✓";
-  color:var(--orange);
-  font-weight:bold;
-  margin-right:12px;
-}
-.feature-box{
-  background:linear-gradient(145deg,#203760,#172847);
-  border:1px solid #ffffff20;
-  border-radius:20px;
-  padding:30px;
-}
-.feature-item{
-  background:#ffffff0d;
-  padding:15px;
-  margin:12px 0;
-  border-radius:10px;
-  display:flex;
-  gap:14px;
-  align-items:center;
-}
-.feature-item span{font-size:25px}
-.feature-item strong{display:block;font-size:14px}
-.feature-item small{color:#b5c3dc;font-size:11px}
-
-/* HOW IT WORKS */
-.steps{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.step{
-  text-align:center;
-  background:white;
-  padding:25px 18px;
-  border:1px solid var(--border);
-  border-radius:14px;
-}
-.step-number{
-  width:42px;height:42px;
-  display:grid;place-items:center;
-  margin:auto;
-  background:var(--navy);
-  color:var(--orange);
-  border-radius:50%;
-  font-weight:bold;
-}
-.step h3{margin:14px 0 6px;font-size:16px}
-.step p{font-size:13px;color:var(--muted)}
-
-/* CTA */
-.cta{
-  margin:10px 7% 75px;
-  padding:55px 25px;
-  text-align:center;
-  background:linear-gradient(120deg,#203e76,#101a35);
-  color:white;
-  border-radius:20px;
-}
-.cta h2{font-size:32px;margin-bottom:10px}
-.cta p{font-size:14px;color:#d1dbee}
-
-/* FOOTER */
+.card .emoji{font-size:30px}
+.card h3{font-size:17px;margin:12px 0 6px}
+.card p{font-size:13px;color:#718097;line-height:1.6}
 footer{
-  background:#0b142b;
-  color:white;
-  padding:45px 7% 20px;
+ background:#0b142b;color:#aebbd1;text-align:center;
+ padding:25px;font-size:13px;
 }
-.footer-grid{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:35px;
+footer span{color:var(--orange)}
+/* AUTH */
+.overlay{
+ display:none;position:fixed;inset:0;background:#081127c9;
+ z-index:200;align-items:center;justify-content:center;padding:15px;
 }
-footer p,footer a{
-  color:#aebbd1;
-  font-size:13px;
+.overlay.show{display:flex}
+.modal{
+ width:100%;max-width:430px;background:white;border-radius:17px;
+ padding:27px;position:relative;max-height:92vh;overflow:auto;
 }
-footer h4{margin-bottom:12px}
-footer .brand{margin-bottom:12px}
-.footer-links{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
+.close{
+ position:absolute;right:17px;top:13px;border:0;
+ background:#edf0f6;width:32px;height:32px;border-radius:50%;
+ font-size:20px;
 }
-.copyright{
-  border-top:1px solid #ffffff1c;
-  margin-top:30px;
-  padding-top:18px;
-  text-align:center;
-  font-size:12px;
-  color:#8795ae;
+.modal h2{color:var(--navy);font-size:25px;margin-bottom:5px}
+.modal .sub{color:#788399;font-size:13px;margin-bottom:20px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px}
+.field input{
+ width:100%;padding:13px;border:1px solid #dce2ed;
+ border-radius:8px;outline:none;
 }
-
-/* MOBILE */
-@media(max-width:750px){
-  header{padding:14px 5%}
-  .menu-btn{display:block}
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:64px;left:0;right:0;
-    padding:20px 6%;
-    background:var(--navy);
-    flex-direction:column;
-    align-items:stretch;
-    gap:18px;
-  }
-  .nav-links.open{display:flex}
-  .nav-links a{font-size:14px}
-  .hero{padding:70px 6%}
-  .hero h1{letter-spacing:-1px}
-  .section{padding:55px 5%}
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .service-card{padding:19px 14px}
-  .service-card p{min-height:65px}
-  .feature{grid-template-columns:1fr;gap:28px}
-  .feature h2{font-size:29px}
-  .steps{grid-template-columns:1fr}
-  .stats{padding:22px 4%}
-  .stat strong{font-size:18px}
-  .stat span{font-size:10px}
-  .cta{margin:0 5% 55px;padding:40px 18px}
-  .cta h2{font-size:26px}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .footer-about{grid-column:1/-1}
+.field input:focus{border-color:var(--blue)}
+.submit{
+ width:100%;padding:14px;background:var(--navy);
+ color:white;border:0;border-radius:8px;font-weight:bold;
+ margin-top:7px;
+}
+.switch{text-align:center;font-size:13px;margin-top:18px;color:#718097}
+.link{color:#315ba8;font-weight:bold;cursor:pointer}
+.message{font-size:13px;margin-top:13px;line-height:1.5}
+.success{color:#16834a}
+.error{color:#d33c3c}
+.hidden{display:none!important}
+/* DASHBOARD */
+.dashboard{display:none;min-height:75vh;padding:35px 6%}
+.dashboard.show{display:block}
+.welcome{
+ background:linear-gradient(120deg,#101a35,#294e91);
+ color:white;padding:28px;border-radius:15px;margin-bottom:25px;
+}
+.welcome h1{font-size:27px}
+.welcome p{color:#d1dbee;font-size:13px;margin-top:6px}
+.profile{
+ background:white;border:1px solid #e9edf5;
+ padding:22px;border-radius:13px;margin-bottom:20px;
+}
+.profile p{margin:9px 0;font-size:14px;color:#617087}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.dash-card{
+ background:white;border:1px solid #e9edf5;
+ padding:22px;border-radius:12px;
+}
+.logout{
+ background:#fff0ed;color:#c0392b;border:0;
+ padding:11px 18px;border-radius:7px;font-weight:bold;
+ margin-top:15px;
+}
+@media(max-width:650px){
+ .hero{padding:60px 6%}
+ .grid,.dash-grid{grid-template-columns:repeat(2,1fr);gap:11px}
+ .card,.dash-card{padding:16px}
+ .section{padding:42px 5%}
 }
 @media(max-width:380px){
-  .grid{grid-template-columns:1fr}
+ .grid,.dash-grid{grid-template-columns:1fr}
+ .logo{font-size:20px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <a href="#home" class="brand">Campus<span>Craft.</span></a>
-
-  <button class="menu-btn" id="menuBtn"
-  aria-label="Open navigation" aria-expanded="false"
-  onclick="toggleMenu()">☰</button>
-
-  <nav class="nav-links" id="navLinks">
-    <a href="#home" onclick="closeMenu()">Home</a>
-    <a href="#services" onclick="closeMenu()">Services</a>
-    <a href="#study" onclick="closeMenu()">Study Zone</a>
-    <a href="#about" onclick="closeMenu()">About</a>
-    <a href="#contact" class="nav-btn" onclick="closeMenu()">Get Started</a>
-  </nav>
+ <div class="logo">Campus<span>Craft.</span></div>
+ <div class="nav-actions" id="navActions">
+  <button class="nav-btn" onclick="openAuth('login')">Login</button>
+  <button class="nav-btn orange" onclick="openAuth('register')">Join Now</button>
+ </div>
 </header>
 
-<main>
-
-<!-- HERO -->
-<section class="hero" id="home">
+<main id="homePage">
+ <section class="hero">
   <div class="hero-content">
-    <span class="tag">YOUR STUDENT SUCCESS PARTNER</span>
-
-    <h1>Learn Better.<br>
-    Create More.<br>
-    <span>Grow Together.</span></h1>
-
-    <p>
-      Your all-in-one student platform for study materials,
-      academic projects, professional resumes and career growth.
-      Everything you need to move forward.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#services" class="primary-btn">Explore CampusCraft →</a>
-      <a href="#about" class="secondary-btn">Discover More</a>
-    </div>
-
-    <div class="hero-note">
-      Built for students. Designed for success.
-    </div>
+   <div class="tag">YOUR STUDENT SUCCESS PARTNER</div>
+   <h1>Learn Better.<br>Create More.<br><span>Grow Together.</span></h1>
+   <p>
+    Your all-in-one student platform for study materials,
+    academic projects, professional resumes and career growth.
+   </p>
+   <button onclick="openAuth('register')">Create Student Account →</button>
   </div>
-</section>
+ </section>
 
-<!-- STATS -->
-<section class="stats">
-  <div class="stat">
-    <strong>One Platform</strong>
-    <span>Multiple Student Services</span>
-  </div>
-  <div class="stat">
-    <strong>Student First</strong>
-    <span>Designed Around Your Needs</span>
-  </div>
-  <div class="stat">
-    <strong>Learn & Grow</strong>
-    <span>Build Your Future</span>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="section" id="services">
-  <div class="section-heading">
-    <small>OUR SERVICES</small>
-    <h2>Everything Students Need</h2>
-    <p>
-      From classroom learning to career preparation,
-      CampusCraft brings essential student services together.
-    </p>
-  </div>
-
+ <section class="section">
+  <h2>Everything Students Need</h2>
+  <p class="subtitle">Your learning and career growth starts here.</p>
   <div class="grid">
-
-    <article class="service-card" id="study">
-      <div class="service-icon">📚</div>
-      <h3>Study Materials</h3>
-      <p>Subject-wise notes, study PDFs and useful learning resources.</p>
-      <a href="#contact" class="card-link">Explore Resources →</a>
-    </article>
-
-    <article class="service-card">
-      <div class="service-icon">📝</div>
-      <h3>IMP Questions</h3>
-      <p>Important questions and exam preparation materials.</p>
-      <a href="#contact" class="card-link">Explore Questions →</a>
-    </article>
-
-    <article class="service-card">
-      <div class="service-icon">📄</div>
-      <h3>Resume Services</h3>
-      <p>Create professional resumes and improve your career profile.</p>
-      <a href="#contact" class="card-link">Build Your Resume →</a>
-    </article>
-
-    <article class="service-card">
-      <div class="service-icon">💻</div>
-      <h3>Projects & PPT</h3>
-      <p>Academic project guidance and presentation support.</p>
-      <a href="#contact" class="card-link">Explore Services →</a>
-    </article>
-
-    <article class="service-card">
-      <div class="service-icon">🤖</div>
-      <h3>AI Study Assistant</h3>
-      <p>Get help understanding concepts and solving study doubts.</p>
-      <a href="#contact" class="card-link">Discover AI →</a>
-    </article>
-
-    <article class="service-card">
-      <div class="service-icon">🎓</div>
-      <h3>Student Membership</h3>
-      <p>Discover membership benefits and student resources.</p>
-      <a href="#contact" class="card-link">View Membership →</a>
-    </article>
-
+   <div class="card"><div class="emoji">📚</div><h3>Study Materials</h3><p>Subject-wise notes and PDF resources.</p></div>
+   <div class="card"><div class="emoji">📝</div><h3>IMP Questions</h3><p>Exam preparation and important questions.</p></div>
+   <div class="card"><div class="emoji">📄</div><h3>Resume Services</h3><p>Professional resume creation support.</p></div>
+   <div class="card"><div class="emoji">💻</div><h3>Projects & PPT</h3><p>Academic project and presentation assistance.</p></div>
+   <div class="card"><div class="emoji">🤖</div><h3>AI Study Assistant</h3><p>Smart study and learning assistance.</p></div>
+   <div class="card"><div class="emoji">🎓</div><h3>Membership</h3><p>Student resources and membership benefits.</p></div>
   </div>
-</section>
-
-<!-- FEATURE -->
-<section class="section feature" id="about">
-  <div>
-    <span class="tag">WHY CAMPUSCRAFT?</span>
-    <h2>Your College Life.<br>Your Growth. One Platform.</h2>
-    <p>
-      We aim to make student life easier by bringing academic
-      resources, useful services and career support into one
-      accessible digital platform.
-    </p>
-
-    <ul class="feature-list">
-      <li>Student-focused learning resources</li>
-      <li>Academic and career support</li>
-      <li>Simple and mobile-friendly experience</li>
-      <li>English and Marathi learning support</li>
-    </ul>
-
-    <a href="#contact" class="primary-btn">Join CampusCraft →</a>
-  </div>
-
-  <div class="feature-box">
-    <div class="feature-item">
-      <span>📚</span>
-      <div><strong>Learning Resources</strong>
-      <small>Notes, PDFs and exam preparation</small></div>
-    </div>
-    <div class="feature-item">
-      <span>📝</span>
-      <div><strong>Academic Support</strong>
-      <small>Projects and presentations</small></div>
-    </div>
-    <div class="feature-item">
-      <span>🚀</span>
-      <div><strong>Career Development</strong>
-      <small>Resume and professional growth</small></div>
-    </div>
-    <div class="feature-item">
-      <span>🤖</span>
-      <div><strong>Smart Learning</strong>
-      <small>AI-powered study assistance</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="section">
-  <div class="section-heading">
-    <small>GET STARTED</small>
-    <h2>Your Journey Starts Here</h2>
-    <p>Three simple steps towards a smarter student experience.</p>
-  </div>
-
-  <div class="steps">
-    <div class="step">
-      <div class="step-number">01</div>
-      <h3>Discover</h3>
-      <p>Explore student resources and services.</p>
-    </div>
-    <div class="step">
-      <div class="step-number">02</div>
-      <h3>Learn & Create</h3>
-      <p>Use tools and resources to improve your skills.</p>
-    </div>
-    <div class="step">
-      <div class="step-number">03</div>
-      <h3>Grow</h3>
-      <p>Build confidence and prepare for your future.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta" id="contact">
-  <h2>Ready to Level Up?</h2>
-  <p>Start exploring a smarter way to learn, create and grow.</p>
-  <a href="mailto:campuscraft@gmail.com?subject=CampusCraft%20Student%20Enquiry"
-  class="primary-btn">Contact CampusCraft →</a>
-</section>
-
+ </section>
 </main>
 
-<!-- FOOTER -->
+<!-- STUDENT DASHBOARD -->
+<section class="dashboard" id="dashboard">
+ <div class="welcome">
+  <div class="tag">STUDENT DASHBOARD</div>
+  <h1>Welcome, <span id="welcomeName">Student</span>! 👋</h1>
+  <p>Your CampusCraft learning journey starts here.</p>
+ </div>
+
+ <div class="profile">
+  <h3>My Student Profile</h3>
+  <p><b>Name:</b> <span id="profileName"></span></p>
+  <p><b>Email:</b> <span id="profileEmail"></span></p>
+  <p><b>College:</b> <span id="profileCollege">Not added</span></p>
+  <p><b>Course:</b> <span id="profileCourse">Not added</span></p>
+  <button class="logout" onclick="logout()">Logout</button>
+ </div>
+
+ <h2 style="margin-bottom:17px">My CampusCraft</h2>
+ <div class="dash-grid">
+  <div class="dash-card">📚<h3>Study Zone</h3><p>Coming Soon</p></div>
+  <div class="dash-card">📝<h3>IMP Questions</h3><p>Coming Soon</p></div>
+  <div class="dash-card">📄<h3>Resume Services</h3><p>Coming Soon</p></div>
+  <div class="dash-card">💻<h3>Projects & PPT</h3><p>Coming Soon</p></div>
+  <div class="dash-card">🤖<h3>AI Assistant</h3><p>Coming Soon</p></div>
+  <div class="dash-card">🎓<h3>Membership</h3><p>Coming Soon</p></div>
+ </div>
+</section>
+
 <footer>
-  <div class="footer-grid">
-    <div class="footer-about">
-      <div class="brand">Campus<span>Craft.</span></div>
-      <p>
-        Empowering students with learning resources,
-        academic services and career development support.
-      </p>
-    </div>
-
-    <div>
-      <h4>Explore</h4>
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#study">Study Zone</a>
-        <a href="#about">About Us</a>
-      </div>
-    </div>
-
-    <div>
-      <h4>Student Support</h4>
-      <div class="footer-links">
-        <a href="#contact">Contact</a>
-        <a href="#services">Study Resources</a>
-        <a href="#services">Student Services</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="copyright">
-    © 2026 CampusCraft. All Rights Reserved.
-    <br>Learn Better. Create More. Grow Together.
-  </div>
+ © 2026 <span>CampusCraft</span>. All Rights Reserved.
+ <br>Learn Better. Create More. Grow Together.
 </footer>
 
-<script>
-function toggleMenu(){
-  const nav=document.getElementById("navLinks");
-  const btn=document.getElementById("menuBtn");
-  nav.classList.toggle("open");
-  btn.setAttribute(
-    "aria-expanded",
-    nav.classList.contains("open") ? "true" : "false"
-  );
-}
-function closeMenu(){
-  document.getElementById("navLinks").classList.remove("open");
-  document.getElementById("menuBtn").setAttribute("aria-expanded","false");
-}
-</script>
+<!-- LOGIN / REGISTER MODAL -->
+<div class="overlay" id="authOverlay">
+ <div class="modal">
+  <button class="close" onclick="closeAuth()">×</button>
 
+  <div id="registerForm" class="hidden">
+   <h2>Create Account</h2>
+   <p class="sub">Join the CampusCraft student community.</p>
+
+   <form id="signup">
+    <div class="field">
+     <label>Full Name</label>
+     <input id="regName" type="text" placeholder="Enter your full name" required maxlength="80">
+    </div>
+    <div class="field">
+     <label>Email Address</label>
+     <input id="regEmail" type="email" placeholder="Enter your email" required>
+    </div>
+    <div class="field">
+     <label>College Name</label>
+     <input id="regCollege" type="text" placeholder="Enter college name" required maxlength="120">
+    </div>
+    <div class="field">
+     <label>Course</label>
+     <input id="regCourse" type="text" placeholder="e.g. B.Com, BBA" required maxlength="80">
+    </div>
+    <div class="field">
+     <label>Password (Minimum 6 characters)</label>
+     <input id="regPassword" type="password" placeholder="Create password" required minlength="6">
+    </div>
+    <button class="submit" type="submit">Create My Account</button>
+   </form>
+
+   <div class="switch">Already registered?
+    <span class="link" onclick="openAuth('login')">Login</span>
+   </div>
+  </div>
+
+  <div id="loginForm" class="hidden">
+   <h2>Welcome Back!</h2>
+   <p class="sub">Login to your CampusCraft account.</p>
+
+   <form id="signin">
+    <div class="field">
+     <label>Email Address</label>
+     <input id="loginEmail" type="email" placeholder="Enter email" required>
+    </div>
+    <div class="field">
+     <label>Password</label>
+     <input id="loginPassword" type="password" placeholder="Enter password" required>
+    </div>
+    <button class="submit" type="submit">Login to CampusCraft</button>
+   </form>
+
+   <p class="switch">
+    <span class="link" onclick="forgotPassword()">Forgot Password?</span>
+   </p>
+   <div class="switch">New student?
+    <span class="link" onclick="openAuth('register')">Create Account</span>
+   </div>
+  </div>
+
+  <div id="authMessage" class="message"></div>
+ </div>
+</div>
+
+<script type="module">
+import { initializeApp }
+ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, signOut,
+ onAuthStateChanged, sendPasswordResetEmail,
+ updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore, doc, setDoc, getDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// CAMPUSCRAFT FIREBASE CONFIGURATION
+const firebaseConfig = {
+ apiKey: "AIzaSyDwYjL2NxStz8WFziQf1aQxCa7xj-C4Ox4",
+ authDomain: "campuscraft-a7858.firebaseapp.com",
+ projectId: "campuscraft-a7858",
+ storageBucket: "campuscraft-a7858.firebasestorage.app",
+ messagingSenderId: "388454762648",
+ appId: "1:388454762648:web:fd2ad752c92dd1683d28ed"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+window.openAuth = function(type){
+ $("authOverlay").classList.add("show");
+ $("registerForm").classList.toggle("hidden",type!=="register");
+ $("loginForm").classList.toggle("hidden",type!=="login");
+ $("authMessage").textContent="";
+ $("authMessage").className="message";
+};
+
+window.closeAuth = function(){
+ $("authOverlay").classList.remove("show");
+};
+
+function showMessage(message,type="error"){
+ $("authMessage").textContent=message;
+ $("authMessage").className="message "+type;
+}
+
+function friendlyError(error){
+ const errors={
+  "auth/email-already-in-use":"This email is already registered. Please login.",
+  "auth/invalid-email":"Please enter a valid email address.",
+  "auth/weak-password":"Password must contain at least 6 characters.",
+  "auth/invalid-credential":"Incorrect email or password.",
+  "auth/user-not-found":"Account not found. Please register first.",
+  "auth/network-request-failed":"Network error. Check your internet connection.",
+  "permission-denied":"Database permission denied. Check Firestore Rules."
+ };
+ return errors[error.code] || error.message || "Something went wrong.";
+}
+
+// STUDENT REGISTRATION
+$("signup").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=e.submitter;
+ btn.disabled=true;
+ btn.textContent="Creating account...";
+
+ try{
+  const name=$("regName").value.trim();
+  const email=$("regEmail").value.trim();
+  const college=$("regCollege").value.trim();
+  const course=$("regCourse").value.trim();
+  const password=$("regPassword").value;
+
+  const result=await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  await updateProfile(result.user,{displayName:name});
+
+  await setDoc(doc(db,"users",result.user.uid),{
+   uid:result.user.uid,
+   name:name,
+   email:email,
+   college:college,
+   course:course,
+   createdAt:serverTimestamp()
+  });
+
+  showMessage("Account created successfully! Welcome to CampusCraft.","success");
+ }catch(error){
+  showMessage(friendlyError(error));
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Create My Account";
+ }
+});
+
+// STUDENT LOGIN
+$("signin").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const btn=e.submitter;
+ btn.disabled=true;
+ btn.textContent="Logging in...";
+
+ try{
+  await signInWithEmailAndPassword(
+   auth,
+   $("loginEmail").value.trim(),
+   $("loginPassword").value
+  );
+ }catch(error){
+  showMessage(friendlyError(error));
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Login to CampusCraft";
+ }
+});
+
+// FORGOT PASSWORD
+window.forgotPassword=async function(){
+ const email=$("loginEmail").value.trim();
+ if(!email){
+  showMessage("Please enter your email address first.");
+  return;
+ }
+ try{
+  await sendPasswordResetEmail(auth,email);
+  showMessage("Password reset link sent. Check your email.","success");
+ }catch(error){
+  showMessage(friendlyError(error));
+ }
+};
+
+// AUTHENTICATION STATE
+onAuthStateChanged(auth,async user=>{
+ if(user){
+  try{
+   const snapshot=await getDoc(doc(db,"users",user.uid));
+   if(!snapshot.exists()){
+    showMessage("Student profile not found. Contact support.");
+    return;
+   }
+
+   const data=snapshot.data();
+   $("welcomeName").textContent=data.name || "Student";
+   $("profileName").textContent=data.name || "Student";
+   $("profileEmail").textContent=user.email || "";
+   $("profileCollege").textContent=data.college || "Not added";
+   $("profileCourse").textContent=data.course || "Not added";
+
+   $("homePage").classList.add("hidden");
+   $("dashboard").classList.add("show");
+   $("navActions").innerHTML=
+    '<button class="nav-btn orange" onclick="logout()">Logout</button>';
+   closeAuth();
+  }catch(error){
+   console.error(error);
+   alert("Could not load student profile. Please check Firestore Rules and connection.");
+  }
+ }else{
+  $("homePage").classList.remove("hidden");
+  $("dashboard").classList.remove("show");
+  $("navActions").innerHTML=
+   '<button class="nav-btn" onclick="openAuth(\'login\')">Login</button>'+
+   '<button class="nav-btn orange" onclick="openAuth(\'register\')">Join Now</button>';
+ }
+});
+
+// LOGOUT
+window.logout=async function(){
+ try{
+  await signOut(auth);
+ }catch(error){
+  alert(friendlyError(error));
+ }
+};
+</script>
 </body>
 </html>
